@@ -597,8 +597,12 @@ document.body.addEventListener('click',e=>{
  else if(t.id=='marketOfferConfirm')marketOfferConfirm();
 });
 /* ---------- input ---------- */
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(!K[k]){if(k=='j'||k==' ')inp.ae=1;if(k=='k'||k=='shift')inp.be=1;}K[k]=1;if(k==' ')e.preventDefault()});addEventListener('keyup',e=>{const k=e.key.toLowerCase();K[k]=0;if(k=='k'||k=='shift')inp.br=1});
-function kin(){let x=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+inp.jx,z=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0)+inp.jz;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}inp.mx=x;inp.mz=z;inp.a=K.j||K[' ']||inp.tA}
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(!K[k]){if(k==' ')inp.ae=1;if(k=='shift')inp.be=1;}K[k]=1;if(k==' ')e.preventDefault()});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();K[k]=0;if(k=='shift')inp.br=1});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('mousedown',e=>{if(G.st!='play'&&G.st!='intro')return;if(e.button===0){inp.tA=1;inp.ae=1}else if(e.button===2){inp.be=1}});
+addEventListener('mouseup',e=>{if(e.button===0)inp.tA=0;else if(e.button===2)inp.br=1});
+function kin(){let x=(K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0)+inp.jx,z=(K.s||K.arrowdown?1:0)-(K.w||K.arrowup?1:0)+inp.jz;const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}inp.mx=x;inp.mz=z;inp.a=K[' ']||inp.tA}
 const joy=$('joy'),kn=$('kn');let jp=null;function jm(e){const r=joy.getBoundingClientRect(),R=r.width/2,dx=e.clientX-r.left-R,dy=e.clientY-r.top-R,m=R*.86,l=Math.min(Math.hypot(dx,dy),m)||1,a=Math.atan2(dy,dx);inp.jx=Math.cos(a)*l/m;inp.jz=Math.sin(a)*l/m;kn.style.transform='translate('+inp.jx*R*.55+'px,'+inp.jz*R*.55+'px)'}
 joy.onpointerdown=e=>{e.preventDefault();jp=e.pointerId;joy.setPointerCapture(jp);jm(e)};joy.onpointermove=e=>{if(e.pointerId==jp){e.preventDefault();jm(e)}};const joyRelease=()=>{jp=null;inp.jx=inp.jz=0;kn.style.transform=''};joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=joyRelease;
 const ba=$('ba'),bb=$('bb');ba.onpointerdown=e=>{e.preventDefault();try{ba.setPointerCapture(e.pointerId)}catch(_){}inp.tA=1;inp.ae=1};ba.onpointerup=ba.onpointercancel=ba.onlostpointercapture=()=>inp.tA=0;bb.onpointerdown=e=>{e.preventDefault();inp.be=1};
